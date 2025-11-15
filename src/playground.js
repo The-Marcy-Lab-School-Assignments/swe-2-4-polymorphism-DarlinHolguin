@@ -15,7 +15,7 @@ const testRestaurant = () => {
 };
 
 // Uncomment this line to test the function.
-testRestaurant();
+// testRestaurant();
 
 // ------------------------------------
 // ---------- Payment System ----------

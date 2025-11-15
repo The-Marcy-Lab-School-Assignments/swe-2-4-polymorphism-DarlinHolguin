@@ -1,6 +1,7 @@
 # Short Responses
 
 For this short response assignment, aim to write a response with the following qualities (your instructor will give you feedback on these areas):
+
 - [] Addresses all parts of the prompt
 - [] Accurately uses relevant technical terminology
 - [] Is free of grammar and spelling mistakes (double check with grammarly!)
@@ -25,7 +26,7 @@ class Shape {
 
 class Circle extends Shape {
   constructor(radius) {
-    super('circle');
+    super("circle");
     this.radius = radius;
   }
   getArea() {
@@ -35,7 +36,7 @@ class Circle extends Shape {
 
 class Square extends Shape {
   constructor(side) {
-    super('square');
+    super("square");
     this.side = side;
   }
   getArea() {
@@ -51,6 +52,8 @@ Explain how this code demonstrates **polymorphism**. Why can we call `getArea()`
 
 ## Response 1
 
+At the end of the code, `getArea()` is being called on each instance of the `Shape` class. This shows **polymorphism** because the `getArea()` method is referenced on each subclass, and in each subclass of `Shape` the `getArea()` method is doing something different but it still is the same method and same name. This allows the `reduce` to be called on `shape.getArea()` because all the shapes share the same method.
+
 ---
 
 ## Prompt 2
@@ -62,8 +65,8 @@ class Media {
   constructor(title) {
     this.title = title;
   }
-  play() { 
-    return `Playing media: ${this.title}`; 
+  play() {
+    return `Playing media: ${this.title}`;
   }
 }
 
@@ -72,8 +75,8 @@ class Song {
     this.title = title;
     this.artist = artist;
   }
-  playSong() {
-    return `♪ Playing "${this.title}" by ${this.artist}`;
+  play() {
+    return `♪ Playing song "${this.title}" by ${this.artist}`;
   }
 }
 
@@ -82,7 +85,7 @@ class Podcast {
     this.title = title;
     this.host = host;
   }
-  playPodcast() {
+  play() {
     return `🎙️ Playing podcast "${this.title}" hosted by ${this.host}`;
   }
 }
@@ -90,10 +93,10 @@ class Podcast {
 const playlist = [
   new Song("Thriller", "Michael Jackson"),
   new Podcast("CodeNewbie", "Saron Yitbarek"),
-  new Media("voice-memo.mp3")
+  new Media("voice-memo.mp3"),
 ];
 
-playlist.forEach(item => {
+playlist.forEach((item) => {
   if (item instanceof Song) {
     console.log(item.playSong());
   } else if (item instanceof Podcast) {
