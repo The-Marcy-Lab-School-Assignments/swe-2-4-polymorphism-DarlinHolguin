@@ -52,7 +52,7 @@ Explain how this code demonstrates **polymorphism**. Why can we call `getArea()`
 
 ## Response 1
 
-At the end of the code, `getArea()` is being called on each instance of the `Shape` class. This shows **polymorphism** because the `getArea()` method is referenced on each subclass, and in each subclass of `Shape` the `getArea()` method is doing something different but it still is the same method and same name. This allows the `reduce` to be called on `shape.getArea()` because all the shapes share the same method.
+At the end of the code, `getArea()` is being called on each instance of the subclasses `Circle` & `Square`. This shows **polymorphism** because the `getArea()` method is referenced on each subclass, and in each subclass of `Shape` the `getArea()` method is doing something different but while keeping the same interface. This allows the `reduce` to be called on `shape.getArea()` because all the shapes share the same interface, and javascript automatically calls the correct one based on the objects class.
 
 ---
 
@@ -114,3 +114,62 @@ This code works, but it has some problems. Answer the following:
 3. Explain what would happen if you wanted to add a new `Video` class. Compare how much work it would take with the original code versus your improved version.
 
 ## Response 2
+
+```js
+class Media {
+  constructor(title) {
+    this.title = title;
+  }
+  play() {
+    return `Playing media: ${this.title}`;
+  }
+}
+
+class Song extends Media {
+  constructor(title, artist) {
+    super(title);
+    this.artist = artist;
+  }
+
+  play() {
+    return `♪ Playing song "${this.title}" by ${this.artist}`;
+  }
+}
+
+class Podcast extends Media {
+  constructor(title, host) {
+    super(title);
+    this.host = host;
+  }
+  play() {
+    return `🎙️ Playing podcast "${this.title}" hosted by ${this.host}`;
+  }
+}
+
+class Video extends Media {
+  constructor(title) {
+    super(title);
+  }
+
+  play() {
+    return `🎬 Playing Video "${this.title}"`;
+  }
+}
+
+const playlist = [
+  new Song("Thriller", "Michael Jackson"),
+  new Podcast("CodeNewbie", "Saron Yitbarek"),
+  new Media("voice-memo.mp3"),
+  new Video(`https://www.youtube.com/watch?v=dQw4w9WgXcQ`),
+];
+
+playlist.forEach((item) => {
+  console.log(item.play());
+});
+```
+
+### Syntax Explination-
+
+After the new changes were applied to my syntax, **polymorphism** enabled the code to have greater clarity and simplicity.
+
+If I wanted to add a `Video` class, due to polymorphism, the process of writing the code would be a much easier one. If I were to follow a similar coding style as the original, not only would my code not work because of a **type error** due to `playSong()` not being a function, but then I’d also have to write out another **conditional** statement for that class as well.
